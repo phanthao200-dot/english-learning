@@ -14,21 +14,20 @@
             min-height: 100vh;
         }
         .bubble-shadow {
-            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
             transition: all 0.15s ease;
         }
         .bubble-shadow:active {
-            transform: translateY(4px);
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
         }
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-6px); }
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
@@ -39,272 +38,311 @@
 
     <!-- Top Navigation Bar -->
     <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b-4 border-sky-200 px-4 py-3 shadow-sm">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center text-white text-2xl shadow-md animate-float">
+                <div class="w-11 h-11 bg-amber-400 rounded-2xl flex items-center justify-center text-white text-xl shadow-md animate-float">
                     <i class="fa-solid fa-star"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-sky-700 leading-tight">Cambridge Stage 3</h1>
-                    <p class="text-xs sm:text-sm font-semibold text-amber-600">Luyện Nói & Phản Xạ Hằng Ngày (Lớp 2)</p>
+                    <h1 class="text-lg sm:text-xl font-bold text-sky-700 leading-tight">Cambridge Stage 3 Buddy</h1>
+                    <p class="text-xs font-semibold text-amber-600">Luyện Phản Xạ & Nói Tiếng Anh Hằng Ngày (Lớp 2)</p>
                 </div>
             </div>
 
-        <!-- Step 1: Topic Selection (Cambridge Stage 3 & YLE Themes) -->
-        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-white space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-sm font-extrabold">1</span>
+            <!-- Level Selector & Stars -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex bg-sky-100 p-1 rounded-2xl border border-sky-200">
+                    <button onclick="setLevel('Pre-A1')" id="btn-Pre-A1" class="level-btn px-3 py-1 rounded-xl text-xs font-bold bg-sky-500 text-white shadow">Pre-A1</button>
+                    <button onclick="setLevel('A1')" id="btn-A1" class="level-btn px-3 py-1 rounded-xl text-xs font-bold text-sky-700 hover:bg-sky-200">A1</button>
+                    <button onclick="setLevel('A2')" id="btn-A2" class="level-btn px-3 py-1 rounded-xl text-xs font-bold text-sky-700 hover:bg-sky-200">A2</button>
+                    <button onclick="setLevel('Pre-B1')" id="btn-Pre-B1" class="level-btn px-3 py-1 rounded-xl text-xs font-bold text-sky-700 hover:bg-sky-200">Pre-B1</button>
+                </div>
+                <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-2xl flex items-center gap-1.5 font-bold text-amber-800 text-xs sm:text-sm">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span id="star-count">0</span> Sao
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- Step 1: Topic Selection -->
+        <section class="bg-white rounded-3xl p-5 shadow-lg border-4 border-white space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-xs font-extrabold">1</span>
                     Chọn Chủ Đề Luyện Nói
                 </h2>
 
-                <!-- Category Filter Pills -->
-                <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-                    <button onclick="setTopicCategory('all')" id="cat-all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sky-700 shadow-sm transition">Tất cả (18)</button>
-                    <button onclick="setTopicCategory('stage3')" id="cat-stage3" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-sky-700 transition">📘 Sách Stage 3</button>
-                    <button onclick="setTopicCategory('yle')" id="cat-yle" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-sky-700 transition">🌟 Đời sống & YLE (Starters-Flyers)</button>
+                <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-2xl">
+                    <button onclick="setTopicCategory('all')" id="cat-all" class="cat-btn px-3 py-1 rounded-xl text-xs font-bold bg-white text-sky-700 shadow-sm">Tất cả (18)</button>
+                    <button onclick="setTopicCategory('stage3')" id="cat-stage3" class="cat-btn px-3 py-1 rounded-xl text-xs font-bold text-slate-600">📘 Sách Stage 3</button>
+                    <button onclick="setTopicCategory('yle')" id="cat-yle" class="cat-btn px-3 py-1 rounded-xl text-xs font-bold text-slate-600">🌟 Đời sống & YLE</button>
                 </div>
 
-                <button onclick="generateNewLesson()" id="btn-refresh-lesson" class="text-xs sm:text-sm bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Đổi bài mới (AI)
+                <button onclick="generateNewLesson()" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Tạo bộ 10 câu mới
                 </button>
             </div>
 
-            <!-- Custom Topic Input Bar -->
-            <div class="flex flex-col sm:flex-row gap-2 bg-amber-50/80 p-3 rounded-2xl border-2 border-amber-200">
-                <div class="flex items-center gap-2 text-amber-800 font-bold text-xs sm:text-sm shrink-0 px-1">
-                    <i class="fa-solid fa-sparkles text-amber-500"></i> Hoặc nhập chủ đề bé thích:
+            <!-- Custom Topic Input -->
+            <div class="flex flex-col sm:flex-row gap-2 bg-amber-50/80 p-2.5 rounded-2xl border-2 border-amber-200">
+                <div class="flex items-center gap-1.5 text-amber-800 font-bold text-xs shrink-0 px-1">
+                    <i class="fa-solid fa-sparkles text-amber-500"></i> Hoặc nhập chủ đề tự chọn:
                 </div>
                 <div class="flex flex-1 gap-2">
-                    <input type="text" id="custom-topic-input" placeholder="Ví dụ: My Best Friend, Birthday Party, At the Zoo, My Bedroom..." class="flex-1 px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <button onclick="applyCustomTopic()" class="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl text-xs sm:text-sm shrink-0 transition shadow-sm">
-                        Tạo bài học
+                    <input type="text" id="custom-topic-input" placeholder="Ví dụ: My Best Friend, Birthday Party, At the Zoo..." class="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <button onclick="applyCustomTopic()" class="px-4 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl text-xs shrink-0">
+                        Tạo bài
                     </button>
                 </div>
             </div>
 
-            <div id="topic-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 max-h-72 overflow-y-auto pr-1">
+            <div id="topic-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 max-h-56 overflow-y-auto pr-1">
                 <!-- Topics injected via JS -->
             </div>
         </section>
 
-        <!-- Step 2: Learning Mode Tabs -->
-        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-white">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b-2 border-slate-100 pb-4">
-                <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-sm font-extrabold">2</span>
-                    Chọn Chế Độ Luyện Tập
+        <!-- Step 2: 3 Main Tabs -->
+        <section class="bg-white rounded-3xl p-5 shadow-lg border-4 border-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b-2 border-slate-100 pb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-extrabold">2</span>
+                    Luyện Tập Hằng Ngày
                 </h2>
 
-                <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
-                    <button onclick="switchMode('reflex')" id="tab-reflex" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 bg-amber-400 text-slate-900 shadow-md">
-                        <i class="fa-solid fa-bolt"></i> Phản Xạ Nhanh
+                <!-- 3 TABS ONLY -->
+                <div class="grid grid-cols-3 gap-2 w-full sm:w-auto">
+                    <button onclick="switchMode('reflex')" id="tab-reflex" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-amber-400 text-slate-900 shadow-md">
+                        <i class="fa-solid fa-bolt"></i> 1. Phản Xạ (10 Câu)
                     </button>
-                    <button onclick="switchMode('shadowing')" id="tab-shadowing" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
-                        <i class="fa-solid fa-headphones"></i> Shadowing
+                    <button onclick="switchMode('dubbing')" id="tab-dubbing" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-brands fa-youtube text-rose-500"></i> 2. Dubbing (YouTube)
                     </button>
-                    <button onclick="switchMode('dubbing')" id="tab-dubbing" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
-                        <i class="fa-solid fa-masks-theater"></i> Dubbing (Lồng Tiếng)
-                    </button>
-                    <button onclick="switchMode('video')" id="tab-video" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
-                        <i class="fa-solid fa-video"></i> Quay Video
+                    <button onclick="switchMode('video')" id="tab-video" class="mode-tab px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> 3. Quay & Nộp Link
                     </button>
                 </div>
             </div>
 
-            <!-- Loading State Overlay -->
-            <div id="loading-box" class="hidden py-12 text-center space-y-3">
-                <div class="inline-block w-12 h-12 border-4 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
-                <p class="font-bold text-sky-700">Thầy giáo AI đang soạn bài học chuẩn Cambridge Stage 3 cho bé...</p>
+            <!-- Loading Box -->
+            <div id="loading-box" class="hidden py-10 text-center space-y-3">
+                <div class="inline-block w-10 h-10 border-4 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+                <p class="font-bold text-sky-700 text-sm">Đang tạo bộ 10 câu hỏi phản xạ chuẩn Cambridge cho bé...</p>
             </div>
 
-            <!-- Workspace Content -->
-            <div id="workspace" class="space-y-6">
-                
-                <!-- MODE 1: QUICK REFLEX (PHẢN XẠ NHANH) -->
-                <div id="view-reflex" class="mode-view space-y-6">
-                    <div class="bg-sky-50 rounded-3xl p-6 border-2 border-sky-200 text-center space-y-4">
-                        <span class="inline-block px-3 py-1 bg-sky-200 text-sky-800 rounded-full text-xs font-bold uppercase tracking-wider">Câu hỏi phản xạ</span>
-                        <h3 id="reflex-question" class="text-2xl sm:text-3xl font-bold text-slate-800">What do you like doing after school?</h3>
-                        <p id="reflex-vi" class="text-sm sm:text-base text-slate-500 font-medium">(Con thích làm gì sau giờ tan học?)</p>
-                        
-                        <div class="flex justify-center gap-3 pt-2">
-                            <button onclick="speakText(currentLesson.reflex.question, 'Puck')" class="bubble-shadow bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-3 rounded-2xl flex items-center gap-2">
-                                <i class="fa-solid fa-volume-high"></i> Nghe Câu Hỏi
+            <!-- Workspace -->
+            <div id="workspace">
+
+                <!-- TAB 1: 10 REFLEX PROMPTS -->
+                <div id="view-reflex" class="mode-view space-y-5">
+                    <!-- Question Navigator 1..10 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50/70 p-3 rounded-2xl border border-sky-200">
+                        <span class="text-xs font-bold text-sky-800">Chọn câu hỏi (1 - 10):</span>
+                        <div id="prompt-pills" class="flex flex-wrap gap-1.5">
+                            <!-- 1..10 buttons rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Current Prompt Card -->
+                    <div class="bg-sky-50 rounded-3xl p-5 sm:p-6 border-2 border-sky-200 text-center space-y-4">
+                        <div class="flex items-center justify-between">
+                            <button onclick="prevPrompt()" class="px-3 py-1.5 bg-white hover:bg-sky-100 text-sky-700 rounded-xl text-xs font-bold border border-sky-200">
+                                <i class="fa-solid fa-chevron-left"></i> Câu trước
                             </button>
-                            <button onclick="toggleHint()" class="bubble-shadow bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
-                                <i class="fa-solid fa-lightbulb"></i> Gợi Ý Trả Lời
+                            <span id="reflex-step-badge" class="px-3 py-1 bg-sky-200 text-sky-900 rounded-full text-xs font-extrabold">Câu 1 / 10</span>
+                            <button onclick="nextPrompt()" class="px-3 py-1.5 bg-white hover:bg-sky-100 text-sky-700 rounded-xl text-xs font-bold border border-sky-200">
+                                Câu tiếp <i class="fa-solid fa-chevron-right"></i>
                             </button>
                         </div>
 
-                        <!-- Hint Box -->
-                        <div id="reflex-hint-box" class="hidden max-w-xl mx-auto bg-white p-4 rounded-2xl border-2 border-amber-300 text-left space-y-2 mt-4">
-                            <p class="text-xs font-bold text-amber-600 uppercase">Mẫu câu gợi ý cho bé:</p>
-                            <p id="reflex-sample" class="text-lg font-bold text-emerald-700">I like playing football with my friends in the park.</p>
-                            <button onclick="speakText(currentLesson.reflex.sample, 'Kore')" class="text-xs bg-emerald-100 text-emerald-700 font-bold px-3 py-1.5 rounded-xl inline-flex items-center gap-1">
+                        <h3 id="reflex-question" class="text-xl sm:text-2xl font-bold text-slate-800">What is your favourite animal?</h3>
+                        <p id="reflex-vi" class="text-xs sm:text-sm text-slate-500 font-medium">(Con thích loài động vật nào nhất?)</p>
+
+                        <!-- Keyword Prompts to help Grade 2 kids form sentences -->
+                        <div class="max-w-xl mx-auto">
+                            <p class="text-[11px] font-bold text-sky-700 uppercase mb-1.5">Từ khóa gợi ý (Bấm để nghe phát âm):</p>
+                            <div id="reflex-keywords" class="flex flex-wrap justify-center gap-2">
+                                <!-- Keywords rendered via JS -->
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-3 pt-1">
+                            <button onclick="speakCurrentQuestion()" class="bubble-shadow bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high"></i> Nghe Câu Hỏi
+                            </button>
+                            <button onclick="toggleHint()" class="bubble-shadow bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb"></i> Xem Câu Mẫu
+                            </button>
+                        </div>
+
+                        <div id="reflex-hint-box" class="hidden max-w-xl mx-auto bg-white p-4 rounded-2xl border-2 border-amber-300 text-left space-y-1.5">
+                            <p class="text-xs font-bold text-amber-600 uppercase">Câu trả lời mẫu:</p>
+                            <p id="reflex-sample" class="text-base font-bold text-emerald-700">My favourite animal is a dolphin because it is smart and friendly.</p>
+                            <button onclick="speakCurrentSample()" class="text-xs bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-xl inline-flex items-center gap-1">
                                 <i class="fa-solid fa-play"></i> Nghe câu mẫu
                             </button>
                         </div>
                     </div>
 
-                    <!-- Speech Recognition & Feedback -->
-                    <div class="bg-slate-50 rounded-3xl p-6 border-2 border-slate-200 text-center space-y-4">
-                        <p class="text-sm font-bold text-slate-600">Bấm Micro và trả lời thật to bằng tiếng Anh nhé!</p>
-                        <button id="btn-mic-reflex" onclick="startSpeechRecognition('reflex')" class="w-20 h-20 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-3xl shadow-lg flex items-center justify-center mx-auto transition transform hover:scale-105">
+                    <!-- Mic Practice Box -->
+                    <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 text-center space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">Bấm Micro và trả lời thật to bằng tiếng Anh nhé!</p>
+                        <button id="btn-mic-reflex" onclick="startSpeechRecognition()" class="w-16 h-16 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-2xl shadow-lg flex items-center justify-center mx-auto transition transform hover:scale-105">
                             <i class="fa-solid fa-microphone"></i>
                         </button>
                         <p id="mic-status-reflex" class="text-xs font-bold text-slate-400">Nhấn vào nút đỏ để bắt đầu nói</p>
                         
                         <div id="transcript-box-reflex" class="hidden max-w-xl mx-auto bg-white p-4 rounded-2xl border-2 border-sky-200 space-y-2">
                             <p class="text-xs font-bold text-slate-400">Bé vừa nói:</p>
-                            <p id="transcript-text-reflex" class="text-lg font-bold text-sky-700 italic">"..."</p>
-                            <div id="ai-feedback-reflex" class="text-sm font-semibold text-emerald-600 bg-emerald-50 p-3 rounded-xl"></div>
+                            <p id="transcript-text-reflex" class="text-base font-bold text-sky-700 italic">"..."</p>
+                            <div id="ai-feedback-reflex" class="text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 p-3 rounded-xl"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- MODE 2: SHADOWING (NGHE & NHẠI GIỌNG CHUẨN) -->
-                <div id="view-shadowing" class="mode-view hidden space-y-6">
-                    <div class="bg-indigo-50 rounded-3xl p-6 border-2 border-indigo-200 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-xs font-bold">Luyện Ngữ Điệu & Nối Âm (Shadowing)</span>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-indigo-700">Tốc độ đọc:</span>
-                                <button onclick="setSpeed(0.8)" id="spd-slow" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 border border-indigo-300">Chậm (0.8x)</button>
-                                <button onclick="setSpeed(1.0)" id="spd-normal" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Chuẩn (1.0x)</button>
-                            </div>
+                <!-- TAB 2: DUBBING VIA YOUTUBE LINK (NO ERROR 153) -->
+                <div id="view-dubbing" class="mode-view hidden space-y-5">
+                    <div class="bg-rose-50 rounded-3xl p-5 sm:p-6 border-2 border-rose-200 space-y-4">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-rose-900 flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-rose-600 text-xl"></i> Luyện Dubbing (Lồng Tiếng Theo Truyện YouTube)
+                            </h3>
+                            <p class="text-xs text-rose-700 mt-1">Thầy cô hoặc ba mẹ dán đường link câu chuyện YouTube vào ô bên dưới để bé xem và lồng tiếng theo nhân vật nhé!</p>
                         </div>
 
-                        <div id="shadowing-sentences" class="space-y-3">
-                            <!-- Sentences rendered dynamically -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MODE 3: DUBBING (LỒNG TIẾNG NHÂN VẬT HOẠT HÌNH) -->
-                <div id="view-dubbing" class="mode-view hidden space-y-6">
-                    <div class="bg-amber-50 rounded-3xl p-6 border-2 border-amber-200 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h3 class="text-lg font-bold text-amber-900">Đóng Vai Lồng Tiếng (Roleplay Dubbing)</h3>
-                                <p class="text-xs text-amber-700">Nghe nhân vật A nói, sau đó bé nhập vai nhân vật B để lồng tiếng thật biểu cảm!</p>
-                            </div>
-                            <span class="px-3 py-1 bg-amber-200 text-amber-900 rounded-full text-xs font-bold" id="dubbing-scene-title">Cảnh 1: Tại công viên</span>
-                        </div>
-
-                        <!-- Animated Visual Scene Card -->
-                        <div class="bg-white rounded-2xl p-5 border-2 border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                            <!-- Character A -->
-                            <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200 space-y-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-full bg-sky-500 text-white flex items-center justify-center text-2xl">🤖</div>
-                                    <div>
-                                        <p class="text-xs font-bold text-sky-600">Nhân vật A (Robot Leo)</p>
-                                        <p id="dub-line-a" class="font-bold text-slate-800 text-base">Hello! Look at that big green dinosaur!</p>
-                                    </div>
-                                </div>
-                                <button onclick="speakText(currentLesson.dubbing.lineA, 'Puck')" class="w-full py-2 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-volume-high"></i> Nghe Robot Leo nói
+                        <!-- Paste YouTube Link Input -->
+                        <div class="bg-white p-3.5 rounded-2xl border-2 border-rose-200 space-y-3">
+                            <label class="block text-xs font-bold text-slate-700">Dán đường link video YouTube của bạn vào đây:</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="youtube-url-input" placeholder="Ví dụ: https://www.youtube.com/watch?v=..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400">
+                                <button onclick="loadYoutubeStory()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm shrink-0 flex items-center justify-center gap-1.5 shadow">
+                                    <i class="fa-solid fa-play"></i> Tải Truyện Lên
                                 </button>
                             </div>
 
-                            <!-- Character B (Student) -->
-                            <div class="bg-rose-50 p-4 rounded-2xl border-2 border-rose-200 space-y-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-full bg-rose-500 text-white flex items-center justify-center text-2xl">🦁</div>
-                                    <div>
-                                        <p class="text-xs font-bold text-rose-600">Vai của bé (Bé Lồng Tiếng)</p>
-                                        <p id="dub-line-b" class="font-bold text-slate-800 text-base">Wow! It has a very long tail and sharp teeth!</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button onclick="speakText(currentLesson.dubbing.lineB, 'Kore')" class="flex-1 py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-xl text-xs font-bold flex items-center justify-center gap-1">
-                                        <i class="fa-solid fa-ear-listen"></i> Nghe mẫu
-                                    </button>
-                                    <button id="btn-record-dub" onclick="toggleDubbingRecord()" class="flex-1 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1">
-                                        <i class="fa-solid fa-microphone"></i> Thu âm lồng tiếng
-                                    </button>
-                                </div>
+                            <!-- Quick Story Presets -->
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                <span class="text-[11px] font-bold text-slate-500">Gợi ý truyện hay cho lớp 2:</span>
+                                <button onclick="setPresetYoutube('https://www.youtube.com/watch?v=e0dJWfQHF8Y', 'Little Fox - Kids Stories')" class="text-[11px] bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">🦊 Little Fox Stories</button>
+                                <button onclick="setPresetYoutube('https://www.youtube.com/watch?v=75NQK-Sm1YY', 'The Very Hungry Caterpillar')" class="text-[11px] bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">🐛 The Very Hungry Caterpillar</button>
+                                <button onclick="setPresetYoutube('https://www.youtube.com/watch?v=0LDArAJf7-c', 'Peppa Pig - English Episode')" class="text-[11px] bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">🐷 Peppa Pig</button>
                             </div>
                         </div>
 
-                        <!-- Audio Playback for Dubbing -->
-                        <div id="dubbing-result" class="hidden bg-white p-4 rounded-2xl border-2 border-emerald-300 flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex items-center gap-3">
-                                <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg"><i class="fa-solid fa-check"></i></span>
-                                <div>
-                                    <p class="text-sm font-bold text-emerald-800">Tuyệt vời! Bé đã lồng tiếng xong!</p>
-                                    <p class="text-xs text-slate-500">Bấm nghe lại đoạn hội thoại hoàn chỉnh của bé và Robot Leo nhé.</p>
+                        <!-- Safe Video Preview Card (Prevents Error 153 Black Screen) -->
+                        <div class="bg-white rounded-3xl overflow-hidden border-4 border-white shadow-md">
+                            <div id="yt-preview-card" class="relative aspect-video bg-gradient-to-br from-sky-900 via-indigo-900 to-slate-900 flex items-center justify-center overflow-hidden group">
+                                <img id="yt-thumbnail" src="https://img.youtube.com/vi/e0dJWfQHF8Y/hqdefault.jpg" alt="Story Thumbnail" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent flex flex-col items-center justify-center p-5 text-center space-y-3">
+                                    <span class="px-3 py-1 bg-rose-600 text-white rounded-full text-[11px] font-bold uppercase tracking-wider shadow">
+                                        <i class="fa-brands fa-youtube"></i> Sẵn sàng lồng tiếng (Dubbing)
+                                    </span>
+                                    <h4 id="yt-story-title" class="text-white font-bold text-base sm:text-xl max-w-lg drop-shadow">Little Fox - Kids Stories (Luyện nghe & nhại giọng)</h4>
+                                    <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                                        <a id="yt-external-link" href="https://www.youtube.com/watch?v=e0dJWfQHF8Y" target="_blank" rel="noopener noreferrer" class="bubble-shadow px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center gap-2">
+                                            <i class="fa-solid fa-up-right-from-square"></i> Mở Video Trên YouTube
+                                        </a>
+                                        <button onclick="tryInlinePlayer()" class="px-4 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 border border-white/30">
+                                            <i class="fa-solid fa-tv"></i> Thử phát tại đây
+                                        </button>
+                                    </div>
+                                    <p class="text-[11px] text-slate-300 max-w-md">Mẹo: Mở video trên YouTube, tắt tiếng (Mute) hoặc bật phụ đề (CC) để bé đọc thoại lồng tiếng theo nhân vật!</p>
                                 </div>
                             </div>
-                            <div class="flex gap-2">
-                                <button onclick="playFullDubbing()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
-                                    <i class="fa-solid fa-play"></i> Phát Cả Cảnh Phim
+
+                            <!-- Optional Inline Player (Hidden by default so Error 153 never shows unless clicked) -->
+                            <div id="yt-iframe-wrapper" class="hidden relative aspect-video bg-slate-900">
+                                <iframe id="yt-player-frame" class="w-full h-full" src="" title="YouTube Story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <button onclick="closeInlinePlayer()" class="absolute top-3 right-3 bg-slate-900/80 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-white/20">
+                                    <i class="fa-solid fa-xmark"></i> Đóng trình phát
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Warm-up Voice Practice -->
+                        <div class="bg-white p-4 rounded-2xl border-2 border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] font-bold text-rose-600 uppercase">Câu thoại khởi động ngữ điệu:</span>
+                                <p id="dubbing-warmup-line" class="text-sm sm:text-base font-bold text-slate-800">"Once upon a time, in a big green forest, lived a little rabbit!"</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="speakWarmupLine()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-volume-high"></i> Nghe mẫu
+                                </button>
+                                <button onclick="addStars(2)" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-star"></i> Hoàn thành (+2 Sao)
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- MODE 4: VIDEO RECORDING (QUAY VIDEO THUYẾT TRÌNH) -->
-                <div id="view-video" class="mode-view hidden space-y-6">
-                    <div class="bg-emerald-50 rounded-3xl p-6 border-2 border-emerald-200 space-y-4">
+                <!-- TAB 3: PHONE VIDEO GUIDE & GOOGLE DRIVE LINK SUBMISSION -->
+                <div id="view-video" class="mode-view hidden space-y-5">
+                    <div class="bg-emerald-50 rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h3 class="text-lg font-bold text-emerald-900">Quay Video Thuyết Trình Nhí (Mini Vlogger)</h3>
-                                <p class="text-xs text-emerald-700">Đọc theo bảng nhắc chữ (Teleprompter) trên màn hình và quay video gửi ba mẹ/thầy cô!</p>
+                                <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> Quay Video Bằng Điện Thoại & Nộp Link Drive
+                                </h3>
+                                <p class="text-xs text-emerald-700 mt-0.5">Bé luyện nói theo bài giới thiệu bên dưới, nhờ ba mẹ quay video bằng điện thoại rồi dán link Google Drive để nộp bài!</p>
                             </div>
-                            <span class="px-3 py-1 bg-emerald-200 text-emerald-900 rounded-full text-xs font-bold">Chủ đề: <span id="video-topic-label">My Day</span></span>
+                            <span class="px-3 py-1 bg-emerald-200 text-emerald-900 rounded-full text-xs font-bold">Chủ đề: <span id="video-topic-label">Working Together</span></span>
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                            <!-- Camera Box -->
-                            <div class="space-y-3">
-                                <div class="relative bg-slate-900 rounded-3xl overflow-hidden aspect-video border-4 border-white shadow-md flex items-center justify-center">
-                                    <video id="camera-preview" autoplay muted playsinline class="w-full h-full object-cover transform -scale-x-100"></video>
-                                    <video id="recorded-video" controls playsinline class="hidden w-full h-full object-cover"></video>
-                                    
-                                    <!-- Recording Indicator -->
-                                    <div id="rec-badge" class="hidden absolute top-3 left-3 bg-rose-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 animate-pulse">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-white"></span> ĐANG QUAY (<span id="rec-timer">00:00</span>)
-                                    </div>
+                        <!-- Sample Presentation Script for Phone Recording -->
+                        <div class="bg-white rounded-2xl p-5 border-2 border-emerald-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-emerald-700 uppercase"><i class="fa-solid fa-scroll"></i> Bài giới thiệu mẫu để bé quay video:</span>
+                                <button onclick="speakVideoScript()" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-volume-high"></i> Nghe đọc mẫu chuẩn
+                                </button>
+                            </div>
+                            <div id="video-script-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed bg-emerald-50/70 p-4 rounded-2xl border border-emerald-100">
+                                Hello teacher and friends! My name is Minh. I am in Grade 2. Today I want to talk about my favourite animal. It is a tiger. It is orange and black, and it can run very fast! Thank you for listening!
+                            </div>
+                        </div>
 
-                                    <!-- Camera Placeholder -->
-                                    <div id="camera-placeholder" class="text-center text-slate-400 p-4">
-                                        <i class="fa-solid fa-video-slash text-4xl mb-2"></i>
-                                        <p class="text-xs font-bold">Bấm "Mở Camera" để bắt đầu quay video</p>
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-wrap justify-center gap-2">
-                                    <button onclick="startCamera()" id="btn-open-cam" class="px-4 py-2.5 bg-sky-500 hover:bg-sky-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
-                                        <i class="fa-solid fa-camera"></i> Mở Camera
-                                    </button>
-                                    <button onclick="startVideoRecording()" id="btn-start-rec" disabled class="px-4 py-2.5 bg-rose-500 disabled:opacity-40 hover:bg-rose-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
-                                        <i class="fa-solid fa-circle-dot"></i> Bắt Đầu Quay
-                                    </button>
-                                    <button onclick="stopVideoRecording()" id="btn-stop-rec" disabled class="px-4 py-2.5 bg-slate-700 disabled:opacity-40 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
-                                        <i class="fa-solid fa-stop"></i> Dừng Quay
-                                    </button>
-                                    <a id="btn-download-video" class="hidden px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
-                                        <i class="fa-solid fa-download"></i> Tải Video Về
-                                    </a>
-                                </div>
+                        <!-- 3 Simple Steps + Google Drive Link Submission -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Instructions -->
+                            <div class="bg-white p-4 rounded-2xl border border-emerald-200 space-y-2.5">
+                                <h4 class="text-xs font-extrabold text-slate-700 uppercase">Hướng dẫn 3 bước đơn giản:</h4>
+                                <ul class="text-xs text-slate-600 space-y-2 font-medium">
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">1</span>
+                                        <span>Mở Camera trên điện thoại, bé nhìn thẳng vào ống kính và tự tin nói bài giới thiệu.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">2</span>
+                                        <span>Tải video lên <strong>Google Drive</strong> của ba mẹ (bật chế độ chia sẻ <em>"Bất kỳ ai có đường liên kết"</em>).</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">3</span>
+                                        <span>Dán đường link Google Drive vào ô bên cạnh để lưu và gửi cho thầy cô!</span>
+                                    </li>
+                                </ul>
                             </div>
 
-                            <!-- Teleprompter Script -->
-                            <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-emerald-700 uppercase"><i class="fa-solid fa-scroll"></i> Kịch bản gợi ý cho bé:</span>
-                                    <button onclick="speakText(currentLesson.videoScript, 'Kore')" class="text-xs bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-xl hover:bg-emerald-200">
-                                        <i class="fa-solid fa-volume-high"></i> Nghe đọc mẫu
-                                    </button>
-                                </div>
-                                <div id="video-script-text" class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
-                                    Hello everyone! My name is Minh. Today I want to talk about my favourite animal. It is a tiger. It is orange and black. It can run very fast! Thank you for listening!
-                                </div>
-                                <p class="text-xs text-slate-500 italic">* Mẹo: Bé hãy nhìn thẳng vào camera, mỉm cười thật tươi và vẫy tay chào nhé!</p>
+                            <!-- Google Drive Submission Form -->
+                            <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 space-y-3">
+                                <h4 class="text-xs font-extrabold text-sky-800 uppercase flex items-center gap-1.5">
+                                    <i class="fa-brands fa-google-drive text-sky-600 text-sm"></i> Nộp Link Video Google Drive
+                                </h4>
+                                <input type="text" id="student-name-input" placeholder="Nhập họ tên bé (Ví dụ: Nguyễn Minh Anh - Lớp 2A)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400">
+                                <input type="url" id="drive-link-input" placeholder="Dán link Google Drive (https://drive.google.com/...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400">
+                                <button onclick="submitDriveLink()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Nộp Bài & Nhận +5 Sao
+                                </button>
                             </div>
+                        </div>
+
+                        <!-- Submitted Links History -->
+                        <div id="submitted-links-box" class="hidden bg-white p-4 rounded-2xl border border-emerald-200 space-y-2">
+                            <p class="text-xs font-bold text-emerald-800">Danh sách video bé đã nộp:</p>
+                            <div id="submitted-links-list" class="space-y-2"></div>
                         </div>
                     </div>
                 </div>
@@ -315,28 +353,28 @@
     </main>
 
     <!-- Custom Notification Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 font-bold text-sm">
-        <i class="fa-solid fa-circle-info text-amber-400 text-lg"></i>
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 font-bold text-xs sm:text-sm">
+        <i class="fa-solid fa-circle-info text-amber-400 text-base"></i>
         <span id="toast-msg">Thông báo</span>
     </div>
 
-    <!-- Hidden Audio Element for TTS & Dubbing -->
     <audio id="tts-audio" class="hidden"></audio>
-    <audio id="dub-audio" class="hidden"></audio>
 
     <script>
-        // --- STATE & CONFIGURATION ---
+        // --- STATE ---
         let currentLevel = 'Pre-A1';
         let currentTopicIndex = 0;
         let currentCategory = 'all';
         let customTopicName = '';
         let currentMode = 'reflex';
+        let currentPromptIdx = 0;
         let stars = parseInt(localStorage.getItem('cambridge_stars') || '0');
-        let playbackSpeed = 1.0;
+        let submittedVideos = JSON.parse(localStorage.getItem('cambridge_drive_links') || '[]');
+        let currentYoutubeId = 'e0dJWfQHF8Y';
+        let currentYoutubeUrl = 'https://www.youtube.com/watch?v=e0dJWfQHF8Y';
 
-        // Expanded Topics: Cambridge Stage 3 + Daily Life & Cambridge YLE (Starters, Movers, Flyers)
         const TOPICS = [
-            // Cambridge Stage 3 Units
+            // Cambridge Stage 3
             { id: 'working_together', cat: 'stage3', badge: 'Stage 3', name: 'Working Together', vi: 'Làm việc nhóm', icon: '🤝', color: 'bg-sky-100 text-sky-700 border-sky-300' },
             { id: 'family_memories', cat: 'stage3', badge: 'Stage 3', name: 'Family & Memories', vi: 'Gia đình & Kỷ niệm', icon: '👨‍👩‍👧‍👦', color: 'bg-amber-100 text-amber-700 border-amber-300' },
             { id: 'desert_animals', cat: 'stage3', badge: 'Stage 3', name: 'The Desert & Animals', vi: 'Sa mạc & Động vật', icon: '🐪', color: 'bg-orange-100 text-orange-700 border-orange-300' },
@@ -344,7 +382,7 @@
             { id: 'inventors', cat: 'stage3', badge: 'Stage 3', name: 'Great Inventors', vi: 'Nhà phát minh', icon: '💡', color: 'bg-emerald-100 text-emerald-700 border-emerald-300' },
             { id: 'dinosaurs', cat: 'stage3', badge: 'Stage 3', name: 'Dinosaurs', vi: 'Thế giới Khủng long', icon: '🦖', color: 'bg-rose-100 text-rose-700 border-rose-300' },
 
-            // Daily Life & Starters / Movers / Flyers Themes
+            // Daily Life & YLE Starters / Movers / Flyers
             { id: 'about_me_family', cat: 'yle', badge: 'Starters', name: 'Me & My Family', vi: 'Bản thân & Gia đình', icon: '🏠', color: 'bg-pink-100 text-pink-700 border-pink-300' },
             { id: 'my_friends', cat: 'yle', badge: 'Starters', name: 'My Best Friends', vi: 'Bạn bè & Tính cách', icon: '🧑‍🤝‍🧑', color: 'bg-cyan-100 text-cyan-700 border-cyan-300' },
             { id: 'food_drinks', cat: 'yle', badge: 'Starters', name: 'Yummy Food & Drinks', vi: 'Đồ ăn & Thức uống', icon: '🍕', color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
@@ -359,121 +397,60 @@
             { id: 'holidays_future', cat: 'yle', badge: 'Flyers', name: 'Holidays & Future Plans', vi: 'Kỳ nghỉ & Dự định', icon: '✈️', color: 'bg-amber-100 text-amber-800 border-amber-300' }
         ];
 
-        // Default offline/fallback lessons so the app loads instantaneously
-        const DEFAULT_LESSONS = {
-            'Pre-A1': {
-                reflex: {
-                    question: "What is your favourite dinosaur?",
-                    vi: "(Con thích loài khủng long nào nhất?)",
-                    sample: "My favourite dinosaur is T-Rex. It is very big!"
-                },
-                shadowing: [
-                    { en: "Dinosaurs lived millions of years ago.", vi: "Khủng long sống cách đây hàng triệu năm." },
-                    { en: "Some dinosaurs were very tall.", vi: "Một số loài khủng long rất cao." },
-                    { en: "They ate plants and meat.", vi: "Chúng ăn thực vật và thịt." }
-                ],
-                dubbing: {
-                    scene: "Cảnh 1: Bảo tàng Khủng long",
-                    lineA: "Look! That dinosaur has a very long neck!",
-                    lineB: "Yes! It is a Diplodocus. It eats green leaves!"
-                },
-                videoScript: "Hello everyone! Today I will talk about dinosaurs. Look at my picture! This is a Triceratops. It has three horns on its head. It is strong and cool. Thank you for watching!"
-            },
-            'A1': {
-                reflex: {
-                    question: "How do you help your friends at school?",
-                    vi: "(Con giúp đỡ bạn bè ở trường như thế nào?)",
-                    sample: "I share my pencils and help them clean the classroom."
-                },
-                shadowing: [
-                    { en: "We are working together to make a dragon.", vi: "Chúng mình đang cùng nhau làm một con rồng." },
-                    { en: "Can you pass me the red paper, please?", vi: "Bạn đưa giúp mình tờ giấy màu đỏ được không?" },
-                    { en: "Teamwork makes our project super fun!", vi: "Làm việc nhóm giúp dự án của chúng mình cực kỳ vui!" }
-                ],
-                dubbing: {
-                    scene: "Cảnh 2: Giờ thủ công vui vẻ",
-                    lineA: "Oh no! I forgot my glue stick at home today.",
-                    lineB: "Don't worry! You can share my glue stick with me."
-                },
-                videoScript: "Hi friends! My name is Nam. At school, I love working together with my classmates. When we play football or do art projects, we always help each other and take turns. Teamwork is great!"
-            },
-            'A2': {
-                reflex: {
-                    question: "How do camels survive in the hot desert?",
-                    vi: "(Lạc đà sinh tồn ở sa mạc nóng bức bằng cách nào?)",
-                    sample: "Camels store fat in their humps and have long eyelashes to keep sand out."
-                },
-                shadowing: [
-                    { en: "The desert is extremely hot during the day.", vi: "Sa mạc cực kỳ nóng vào ban ngày." },
-                    { en: "Camels can walk for days without drinking water.", vi: "Lạc đà có thể đi bộ nhiều ngày mà không cần uống nước." },
-                    { en: "Wide feet help them walk easily on soft sand.", vi: "Bàn chân rộng giúp chúng đi dễ dàng trên cát mềm." }
-                ],
-                dubbing: {
-                    scene: "Cảnh 3: Thám hiểm sa mạc Sahara",
-                    lineA: "Why does that camel have such long eyelashes?",
-                    lineB: "Because they protect its eyes from blowing sand!"
-                },
-                videoScript: "Hello everyone! Welcome to my science show. Today we are exploring the desert. My favourite desert animal is the camel. It has thick eyebrows and wide feet. It is truly the ship of the desert!"
-            },
-            'Pre-B1': {
-                reflex: {
-                    question: "If you could invent a machine to help people, what would it do?",
-                    vi: "(Nếu con có thể phát minh một cỗ máy giúp mọi người, nó sẽ làm gì?)",
-                    sample: "I would invent a flying robot that cleans up plastic waste in the ocean."
-                },
-                shadowing: [
-                    { en: "Great inventors always ask curious questions about the world.", vi: "Các nhà phát minh vĩ đại luôn đặt những câu hỏi tò mò về thế giới." },
-                    { en: "Even when an experiment fails, we learn something valuable.", vi: "Ngay cả khi thí nghiệm thất bại, chúng ta vẫn học được điều quý giá." },
-                    { en: "Imagination is the first step toward creating amazing things.", vi: "Trí tưởng tượng là bước đầu tiên để tạo ra những điều kỳ diệu." }
-                ],
-                dubbing: {
-                    scene: "Cảnh 4: Phòng thí nghiệm sáng chế",
-                    lineA: "What are you building with all those recycled bottles?",
-                    lineB: "I'm designing a solar-powered water filter for clean drinking water!"
-                },
-                videoScript: "Good morning everyone! Today I want to present my invention idea. It is called the Eco-Cleaner Bot. It uses solar energy to pick up litter in parks and rivers. I believe kids can change the world with creativity!"
-            }
+        // 10-Prompt Default Deck
+        let currentLesson = {
+            prompts: [
+                { question: "Hello! What is your name and how old are you?", vi: "(Xin chào! Con tên là gì và con bao nhiêu tuổi?)", keywords: ["My name is...", "years old", "Grade 2"], sample: "Hello! My name is Minh and I am seven years old." },
+                { question: "Who do you like working or playing with at school?", vi: "(Con thích làm việc nhóm hoặc chơi cùng ai ở trường?)", keywords: ["best friend", "classmates", "kind", "helpful"], sample: "I like working with my best friend Nam because he is very kind." },
+                { question: "What games do you play together at break time?", vi: "(Giờ ra chơi các con thường chơi trò gì cùng nhau?)", keywords: ["football", "hide and seek", "tag", "playground"], sample: "We play football and hide and seek in the school playground." },
+                { question: "How do you help your friends in the classroom?", vi: "(Con giúp đỡ bạn bè trong lớp học như thế nào?)", keywords: ["share pencils", "clean the board", "help with homework"], sample: "I share my coloured pencils and help my friends clean the classroom." },
+                { question: "What are you making in your art class this week?", vi: "(Tuần này con đang làm sản phẩm gì trong giờ Mỹ thuật?)", keywords: ["paper dragon", "glue and scissors", "colourful"], sample: "We are working together to make a big colourful paper dragon." },
+                { question: "What do you do to help your parents at home?", vi: "(Con làm gì để giúp đỡ ba mẹ ở nhà?)", keywords: ["tidy my room", "water the plants", "wash the dishes"], sample: "At home, I tidy my bedroom and water the plants with my mum." },
+                { question: "How do you feel when everyone works together?", vi: "(Con cảm thấy thế nào khi mọi người cùng hợp tác với nhau?)", keywords: ["happy", "excited", "proud", "fast and easy"], sample: "I feel very happy and proud because our work finishes fast!" },
+                { question: "Can you describe your best friend?", vi: "(Con hãy miêu tả người bạn thân nhất của con nhé?)", keywords: ["short hair", "big smile", "funny", "smart"], sample: "My best friend has short black hair and a big smile. He is very funny." },
+                { question: "What rules do we need when working in a team?", vi: "(Chúng ta cần quy tắc gì khi làm việc nhóm?)", keywords: ["listen carefully", "take turns", "be polite"], sample: "We need to listen carefully to each other and take turns." },
+                { question: "What would you like to build with your friends next time?", vi: "(Lần tới con muốn cùng bạn bè chế tạo hoặc xây dựng cái gì?)", keywords: ["a treehouse", "a toy robot", "a big castle"], sample: "Next time, I would like to build a big cardboard castle with my friends!" }
+            ],
+            dubbingWarmup: "Once upon a time, in a big green forest, lived a clever little rabbit!",
+            videoScript: "Hello teacher and friends! My name is Minh and I am in Grade 2. Today I want to talk about working together. At school, I love doing art projects and playing football with my classmates. When we help each other and take turns, everything is super fun! Thank you for listening!"
         };
 
-        let currentLesson = DEFAULT_LESSONS['Pre-A1'];
-
-        // --- INITIALIZATION ---
+        // --- INIT ---
         window.onload = () => {
             updateStarUI();
             renderTopics();
-            renderLessonUI();
+            renderPromptDeck();
+            renderSubmittedLinks();
         };
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = msg;
             toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3200);
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
         }
 
         function addStars(amount) {
             stars += amount;
             localStorage.setItem('cambridge_stars', stars);
             updateStarUI();
-            showToast(`Chúc mừng bé nhận được +${amount} Sao! 🌟`);
+            showToast(`Tuyệt vời! Bé nhận được +${amount} Sao! 🌟`);
         }
 
         function updateStarUI() {
             document.getElementById('star-count').textContent = stars;
         }
 
-        // --- TOPIC & LEVEL NAVIGATION ---
+        // --- TOPICS & LEVELS ---
         function setTopicCategory(cat) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 btn.classList.remove('bg-white', 'text-sky-700', 'shadow-sm');
                 btn.classList.add('text-slate-600');
             });
-            const activeCat = document.getElementById('cat-' + cat);
-            activeCat.classList.remove('text-slate-600');
-            activeCat.classList.add('bg-white', 'text-sky-700', 'shadow-sm');
+            const active = document.getElementById('cat-' + cat);
+            active.classList.remove('text-slate-600');
+            active.classList.add('bg-white', 'text-sky-700', 'shadow-sm');
             renderTopics();
         }
 
@@ -482,16 +459,16 @@
             const filtered = TOPICS.map((t, idx) => ({ ...t, originalIdx: idx }))
                                    .filter(t => currentCategory === 'all' || t.cat === currentCategory);
 
-            grid.innerHTML = filtered.map((t) => {
+            grid.innerHTML = filtered.map(t => {
                 const isSelected = !customTopicName && t.originalIdx === currentTopicIndex;
                 return `
-                <button onclick="selectTopic(${t.originalIdx})" class="relative p-2.5 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center gap-1 ${isSelected ? t.color + ' ring-4 ring-sky-300 scale-[1.03] font-extrabold shadow-md' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 font-bold'}">
-                    <span class="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-slate-600 font-extrabold border border-slate-200/60">${t.badge}</span>
-                    <span class="text-2xl sm:text-3xl mt-0.5">${t.icon}</span>
-                    <span class="text-xs leading-tight">${t.name}</span>
-                    <span class="text-[10px] opacity-75">${t.vi}</span>
-                </button>
-            `}).join('');
+                <button onclick="selectTopic(${t.originalIdx})" class="p-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 ${isSelected ? t.color + ' ring-2 ring-sky-400 font-extrabold shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 font-bold'}">
+                    <span class="text-[9px] uppercase px-1.5 py-0.2 rounded-full bg-white/80 text-slate-600 font-extrabold">${t.badge}</span>
+                    <span class="text-xl sm:text-2xl">${t.icon}</span>
+                    <span class="text-[11px] leading-tight">${t.name}</span>
+                    <span class="text-[9px] opacity-75">${t.vi}</span>
+                </button>`;
+            }).join('');
         }
 
         function selectTopic(idx) {
@@ -503,12 +480,12 @@
         }
 
         function applyCustomTopic() {
-            const input = document.getElementById('custom-topic-input').value.trim();
-            if (!input) {
-                showToast("Bé hãy nhập tên chủ đề muốn luyện nói nhé!");
+            const val = document.getElementById('custom-topic-input').value.trim();
+            if (!val) {
+                showToast("Bé hãy nhập tên chủ đề muốn luyện nhé!");
                 return;
             }
-            customTopicName = input;
+            customTopicName = val;
             renderTopics();
             generateNewLesson();
         }
@@ -519,10 +496,9 @@
                 btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
                 btn.classList.add('text-sky-700', 'hover:bg-sky-200');
             });
-            const activeBtn = document.getElementById('btn-' + lvl);
-            activeBtn.classList.remove('text-sky-700', 'hover:bg-sky-200');
-            activeBtn.classList.add('bg-sky-500', 'text-white', 'shadow');
-            
+            const active = document.getElementById('btn-' + lvl);
+            active.classList.remove('text-sky-700', 'hover:bg-sky-200');
+            active.classList.add('bg-sky-500', 'text-white', 'shadow');
             generateNewLesson();
         }
 
@@ -532,46 +508,208 @@
                 tab.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-md');
                 tab.classList.add('bg-slate-100', 'text-slate-600');
             });
-            const activeTab = document.getElementById('tab-' + mode);
-            activeTab.classList.remove('bg-slate-100', 'text-slate-600');
-            activeTab.classList.add('bg-amber-400', 'text-slate-900', 'shadow-md');
+            const active = document.getElementById('tab-' + mode);
+            active.classList.remove('bg-slate-100', 'text-slate-600');
+            active.classList.add('bg-amber-400', 'text-slate-900', 'shadow-md');
 
-            document.querySelectorAll('.mode-view').forEach(view => view.classList.add('hidden'));
+            document.querySelectorAll('.mode-view').forEach(v => v.classList.add('hidden'));
             document.getElementById('view-' + mode).classList.remove('hidden');
+        }
+
+        // --- TAB 1: 10 REFLEX PROMPTS ---
+        function renderPromptDeck() {
+            const prompts = currentLesson.prompts;
+            if (currentPromptIdx >= prompts.length) currentPromptIdx = 0;
+
+            const pills = document.getElementById('prompt-pills');
+            pills.innerHTML = prompts.map((_, i) => `
+                <button onclick="selectPrompt(${i})" class="w-7 h-7 rounded-xl text-xs font-extrabold transition ${i === currentPromptIdx ? 'bg-sky-600 text-white shadow' : 'bg-white text-sky-700 border border-sky-200 hover:bg-sky-100'}">
+                    ${i + 1}
+                </button>
+            `).join('');
+
+            const p = prompts[currentPromptIdx];
+            document.getElementById('reflex-step-badge').textContent = `Câu ${currentPromptIdx + 1} / ${prompts.length}`;
+            document.getElementById('reflex-question').textContent = p.question;
+            document.getElementById('reflex-vi').textContent = p.vi;
+            document.getElementById('reflex-sample').textContent = p.sample;
+
+            const kwContainer = document.getElementById('reflex-keywords');
+            kwContainer.innerHTML = (p.keywords || []).map(kw => `
+                <button onclick="speakText('${kw.replace(/'/g, "\\'")}', 'Kore')" class="px-3 py-1 bg-white hover:bg-amber-100 text-sky-800 border border-sky-300 rounded-full text-xs font-bold shadow-sm flex items-center gap-1">
+                    <i class="fa-solid fa-volume-low text-sky-500"></i> ${kw}
+                </button>
+            `).join('');
+
+            document.getElementById('reflex-hint-box').classList.add('hidden');
+            document.getElementById('transcript-box-reflex').classList.add('hidden');
+            document.getElementById('video-topic-label').textContent = customTopicName ? customTopicName : TOPICS[currentTopicIndex].name;
+            document.getElementById('video-script-text').textContent = currentLesson.videoScript;
+            document.getElementById('dubbing-warmup-line').textContent = `"${currentLesson.dubbingWarmup}"`;
+        }
+
+        function selectPrompt(i) {
+            currentPromptIdx = i;
+            renderPromptDeck();
+        }
+
+        function prevPrompt() {
+            currentPromptIdx = (currentPromptIdx - 1 + currentLesson.prompts.length) % currentLesson.prompts.length;
+            renderPromptDeck();
+        }
+
+        function nextPrompt() {
+            currentPromptIdx = (currentPromptIdx + 1) % currentLesson.prompts.length;
+            renderPromptDeck();
         }
 
         function toggleHint() {
             document.getElementById('reflex-hint-box').classList.toggle('hidden');
         }
 
-        function setSpeed(spd) {
-            playbackSpeed = spd;
-            const audio = document.getElementById('tts-audio');
-            audio.playbackRate = spd;
-            document.getElementById('spd-slow').className = spd === 0.8 ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 border border-indigo-300';
-            document.getElementById('spd-normal').className = spd === 1.0 ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 border border-indigo-300';
-            showToast(`Đã chỉnh tốc độ đọc: ${spd}x`);
+        function speakCurrentQuestion() {
+            speakText(currentLesson.prompts[currentPromptIdx].question, 'Puck');
         }
 
-        // --- GEMINI AI LESSON GENERATOR (STRUCTURED JSON) ---
+        function speakCurrentSample() {
+            speakText(currentLesson.prompts[currentPromptIdx].sample, 'Kore');
+        }
+
+        function speakWarmupLine() {
+            speakText(currentLesson.dubbingWarmup, 'Kore');
+        }
+
+        function speakVideoScript() {
+            speakText(currentLesson.videoScript, 'Kore');
+        }
+
+        // --- TAB 2: YOUTUBE DUBBING (SAFE THUMBNAIL + EXTERNAL LAUNCH + OPTIONAL INLINE) ---
+        function extractYoutubeId(url) {
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function loadYoutubeStory(customTitle = '') {
+            const inputUrl = document.getElementById('youtube-url-input').value.trim();
+            const vidId = extractYoutubeId(inputUrl);
+            if (!vidId) {
+                showToast("Đường link YouTube chưa đúng định dạng. Thầy/cô kiểm tra lại nhé!");
+                return;
+            }
+            currentYoutubeId = vidId;
+            currentYoutubeUrl = `https://www.youtube.com/watch?v=${vidId}`;
+
+            document.getElementById('yt-thumbnail').src = `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`;
+            document.getElementById('yt-external-link').href = currentYoutubeUrl;
+            document.getElementById('yt-story-title').textContent = customTitle || `Truyện YouTube đã chọn (ID: ${vidId})`;
+
+            closeInlinePlayer();
+            showToast("Đã tải truyện YouTube! Bấm 'Mở Video Trên YouTube' để bé lồng tiếng nhé!");
+        }
+
+        function setPresetYoutube(url, title) {
+            document.getElementById('youtube-url-input').value = url;
+            loadYoutubeStory(title);
+        }
+
+        function tryInlinePlayer() {
+            document.getElementById('yt-preview-card').classList.add('hidden');
+            const wrapper = document.getElementById('yt-iframe-wrapper');
+            const frame = document.getElementById('yt-player-frame');
+            frame.src = `https://www.youtube-nocookie.com/embed/${currentYoutubeId}?rel=0`;
+            wrapper.classList.remove('hidden');
+        }
+
+        function closeInlinePlayer() {
+            const wrapper = document.getElementById('yt-iframe-wrapper');
+            const frame = document.getElementById('yt-player-frame');
+            frame.src = '';
+            wrapper.classList.add('hidden');
+            document.getElementById('yt-preview-card').classList.remove('hidden');
+        }
+
+        // --- TAB 3: GOOGLE DRIVE LINK SUBMISSION ---
+        function submitDriveLink() {
+            const studentName = document.getElementById('student-name-input').value.trim() || 'Học sinh Lớp 2';
+            const driveLink = document.getElementById('drive-link-input').value.trim();
+
+            if (!driveLink || (!driveLink.startsWith('http://') && !driveLink.startsWith('https://'))) {
+                showToast("Vui lòng dán đường link Google Drive hợp lệ (bắt đầu bằng https://)!");
+                return;
+            }
+
+            const topicLabel = customTopicName ? customTopicName : TOPICS[currentTopicIndex].name;
+            const entry = {
+                student: studentName,
+                topic: topicLabel,
+                level: currentLevel,
+                url: driveLink,
+                date: new Date().toLocaleDateString('vi-VN')
+            };
+
+            submittedVideos.unshift(entry);
+            localStorage.setItem('cambridge_drive_links', JSON.stringify(submittedVideos));
+
+            document.getElementById('drive-link-input').value = '';
+            renderSubmittedLinks();
+            addStars(5);
+        }
+
+        function renderSubmittedLinks() {
+            const box = document.getElementById('submitted-links-box');
+            const list = document.getElementById('submitted-links-list');
+            if (submittedVideos.length === 0) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = submittedVideos.map((item, idx) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-xs">
+                    <div>
+                        <span class="font-bold text-slate-800">${item.student}</span> • 
+                        <span class="text-emerald-700 font-bold">${item.topic} (${item.level})</span>
+                        <span class="text-slate-400 ml-1">(${item.date})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-sky-600 text-white font-bold rounded-lg hover:bg-sky-700">
+                            <i class="fa-solid fa-up-right-from-square"></i> Mở Video
+                        </a>
+                        <button onclick="deleteSubmittedLink(${idx})" class="text-slate-400 hover:text-rose-600 px-1.5">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteSubmittedLink(idx) {
+            submittedVideos.splice(idx, 1);
+            localStorage.setItem('cambridge_drive_links', JSON.stringify(submittedVideos));
+            renderSubmittedLinks();
+        }
+
+        // --- AI LESSON GENERATOR (10 PROGRESSIVE PROMPTS) ---
         async function generateNewLesson() {
             const topic = TOPICS[currentTopicIndex];
-            const activeTopicTitle = customTopicName ? customTopicName : `${topic.name} (${topic.vi}) - Cambridge ${topic.badge} theme`;
+            const activeTopicTitle = customTopicName ? customTopicName : `${topic.name} (${topic.vi}) - Cambridge ${topic.badge}`;
             const workspace = document.getElementById('workspace');
             const loading = document.getElementById('loading-box');
 
             workspace.classList.add('hidden');
             loading.classList.remove('hidden');
 
-            const prompt = `Create a fun, child-friendly English speaking lesson for a Grade 2 student (7-8 years old).
+            const prompt = `Create a daily English speaking lesson for a Grade 2 student (7-8 years old).
             Topic: ${activeTopicTitle}
-            CEFR Level: ${currentLevel} (Adjust vocabulary, grammar, and sentence length strictly to fit ${currentLevel}, suitable for Cambridge Young Learners Starters/Movers/Flyers & Stage 3).
-            If the topic involves picture description or daily life, make the prompts vivid and relatable to a 2nd grader.
-            Provide:
-            1. reflex: a quick speaking question, its Vietnamese translation, and a natural sample answer.
-            2. shadowing: 3 short, rhythmic sentences for shadowing practice with Vietnamese translations.
-            3. dubbing: a fun 2-line cartoon roleplay dialogue (scene title in Vietnamese, lineA for a robot friend, lineB for the student).
-            4. videoScript: a short 4-5 sentence presentation script (teleprompter) for the child to record a 30-second video.`;
+            CEFR Level: ${currentLevel} (suitable for Cambridge Stage 3 & Young Learners Starters/Movers/Flyers).
+            Return JSON with:
+            1. prompts: an array of EXACTLY 10 progressive speaking questions from warm-up to personal opinion/imagination. Each item has:
+               - question (in English)
+               - vi (Vietnamese translation in parentheses)
+               - keywords (array of 3-4 short helpful English phrases/words so the child can build their answer)
+               - sample (a natural sample answer matching ${currentLevel})
+            2. dubbingWarmup: 1 expressive storytelling sentence for voice warm-up.
+            3. videoScript: a 4-5 sentence self-introduction & presentation script for the child to record on a phone camera.`;
 
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
@@ -580,32 +718,19 @@
                     responseSchema: {
                         type: "OBJECT",
                         properties: {
-                            reflex: {
-                                type: "OBJECT",
-                                properties: {
-                                    question: { type: "STRING" },
-                                    vi: { type: "STRING" },
-                                    sample: { type: "STRING" }
-                                }
-                            },
-                            shadowing: {
+                            prompts: {
                                 type: "ARRAY",
                                 items: {
                                     type: "OBJECT",
                                     properties: {
-                                        en: { type: "STRING" },
-                                        vi: { type: "STRING" }
+                                        question: { type: "STRING" },
+                                        vi: { type: "STRING" },
+                                        keywords: { type: "ARRAY", items: { type: "STRING" } },
+                                        sample: { type: "STRING" }
                                     }
                                 }
                             },
-                            dubbing: {
-                                type: "OBJECT",
-                                properties: {
-                                    scene: { type: "STRING" },
-                                    lineA: { type: "STRING" },
-                                    lineB: { type: "STRING" }
-                                }
-                            },
+                            dubbingWarmup: { type: "STRING" },
                             videoScript: { type: "STRING" }
                         }
                     }
@@ -623,76 +748,33 @@
                 const result = await response.json();
                 const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (jsonText) {
-                    currentLesson = JSON.parse(jsonText);
-                } else {
-                    currentLesson = DEFAULT_LESSONS[currentLevel];
+                    const parsed = JSON.parse(jsonText);
+                    if (parsed.prompts && parsed.prompts.length > 0) {
+                        currentLesson = parsed;
+                        currentPromptIdx = 0;
+                    }
                 }
             } catch (e) {
-                currentLesson = DEFAULT_LESSONS[currentLevel];
+                showToast("Đang dùng bộ 10 câu hỏi mẫu chuẩn Cambridge!");
             } finally {
-                renderLessonUI();
+                renderPromptDeck();
                 loading.classList.add('hidden');
                 workspace.classList.remove('hidden');
             }
         }
 
-        function renderLessonUI() {
-            // Reflex
-            document.getElementById('reflex-question').textContent = currentLesson.reflex.question;
-            document.getElementById('reflex-vi').textContent = currentLesson.reflex.vi;
-            document.getElementById('reflex-sample').textContent = currentLesson.reflex.sample;
-            document.getElementById('reflex-hint-box').classList.add('hidden');
-            document.getElementById('transcript-box-reflex').classList.add('hidden');
-
-            // Shadowing
-            const shadowContainer = document.getElementById('shadowing-sentences');
-            shadowContainer.innerHTML = currentLesson.shadowing.map((item, index) => `
-                <div class="bg-white p-4 rounded-2xl border-2 border-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-                    <div>
-                        <p class="text-base sm:text-lg font-bold text-slate-800">${index + 1}. ${item.en}</p>
-                        <p class="text-xs text-slate-500">${item.vi}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="speakText('${item.en.replace(/'/g, "\\'")}', 'Kore')" class="px-3.5 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
-                            <i class="fa-solid fa-volume-high"></i> Nghe mẫu
-                        </button>
-                        <button onclick="practiceShadowingSentence(${index})" class="px-3.5 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
-                            <i class="fa-solid fa-microphone"></i> Đọc theo
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            // Dubbing
-            document.getElementById('dubbing-scene-title').textContent = currentLesson.dubbing.scene;
-            document.getElementById('dub-line-a').textContent = currentLesson.dubbing.lineA;
-            document.getElementById('dub-line-b').textContent = currentLesson.dubbing.lineB;
-            document.getElementById('dubbing-result').classList.add('hidden');
-
-            // Video
-            document.getElementById('video-topic-label').textContent = customTopicName ? customTopicName : TOPICS[currentTopicIndex].name;
-            document.getElementById('video-script-text').textContent = currentLesson.videoScript;
-        }
-
-        // --- GEMINI TTS (NATIVE PRONUNCIATION) ---
+        // --- GEMINI TTS & FALLBACK ---
         async function speakText(text, voiceName = 'Kore') {
-            showToast("Đang phát âm chuẩn bản xứ...");
+            showToast("Đang phát âm chuẩn...");
             try {
                 const payload = {
-                    contents: [{
-                        parts: [{ text: `Say clearly and cheerfully for a child: ${text}` }]
-                    }],
+                    contents: [{ parts: [{ text: `Say clearly and cheerfully for a child: ${text}` }] }],
                     generationConfig: {
                         responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName: voiceName }
-                            }
-                        }
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
                     },
                     model: "gemini-2.5-flash-preview-tts"
                 };
-
                 const apiKey = "";
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
                 const response = await fetchWithRetry(apiUrl, {
@@ -708,16 +790,11 @@
                 if (audioData && mimeType && mimeType.startsWith("audio/")) {
                     const rateMatch = mimeType.match(/rate=(\d+)/);
                     const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-                    const pcmData = base64ToArrayBuffer(audioData);
-                    const pcm16 = new Int16Array(pcmData);
+                    const pcm16 = new Int16Array(base64ToArrayBuffer(audioData));
                     const wavBlob = pcmToWav(pcm16, sampleRate);
-                    const audioUrl = URL.createObjectURL(wavBlob);
-
                     const audioEl = document.getElementById('tts-audio');
-                    audioEl.src = audioUrl;
-                    audioEl.playbackRate = playbackSpeed;
+                    audioEl.src = URL.createObjectURL(wavBlob);
                     await audioEl.play();
-                    return audioEl;
                 } else {
                     fallbackWebSpeech(text);
                 }
@@ -730,121 +807,72 @@
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'en-GB'; // Cambridge British English fallback
-                utter.rate = playbackSpeed;
+                utter.lang = 'en-GB';
                 window.speechSynthesis.speak(utter);
             }
         }
 
         function base64ToArrayBuffer(base64) {
             const binaryString = atob(base64);
-            const len = binaryString.length;
-            const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
+            const bytes = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
             return bytes.buffer;
         }
 
         function pcmToWav(pcm16, sampleRate) {
-            const numChannels = 1;
-            const bytesPerSample = 2;
-            const blockAlign = numChannels * bytesPerSample;
-            const byteRate = sampleRate * blockAlign;
-            const dataSize = pcm16.length * bytesPerSample;
-            const buffer = new ArrayBuffer(44 + dataSize);
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
             const view = new DataView(buffer);
-
-            const writeString = (offset, string) => {
-                for (let i = 0; i < string.length; i++) {
-                    view.setUint8(offset + i, string.charCodeAt(i));
-                }
-            };
-
-            writeString(0, 'RIFF');
-            view.setUint32(4, 36 + dataSize, true);
-            writeString(8, 'WAVE');
-            writeString(12, 'fmt ');
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
             view.setUint32(16, 16, true);
             view.setUint16(20, 1, true);
-            view.setUint16(22, numChannels, true);
+            view.setUint16(22, 1, true);
             view.setUint32(24, sampleRate, true);
-            view.setUint32(28, byteRate, true);
-            view.setUint16(32, blockAlign, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
             view.setUint16(34, 16, true);
-            writeString(36, 'data');
-            view.setUint32(40, dataSize, true);
-
-            let offset = 44;
-            for (let i = 0; i < pcm16.length; i++, offset += 2) {
-                view.setInt16(offset, pcm16[i], true);
-            }
+            writeStr(36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+            for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) view.setInt16(off, pcm16[i], true);
             return new Blob([buffer], { type: 'audio/wav' });
         }
 
-        // --- SPEECH RECOGNITION & AI EVALUATION ---
-        function startSpeechRecognition(contextMode, targetSentence = '') {
+        // --- SPEECH RECOGNITION ---
+        function startSpeechRecognition() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-                showToast("Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome/Edge nhé!");
+                showToast("Trình duyệt chưa hỗ trợ Micro. Hãy dùng Chrome/Edge nhé!");
                 return;
             }
-
             const recognition = new SpeechRecognition();
             recognition.lang = 'en-US';
-            recognition.interimResults = false;
-            recognition.maxAlternatives = 1;
-
             const micBtn = document.getElementById('btn-mic-reflex');
             const statusText = document.getElementById('mic-status-reflex');
 
-            if (contextMode === 'reflex') {
-                micBtn.classList.add('animate-ping', 'bg-amber-500');
-                statusText.textContent = "Đang lắng nghe bé nói... Hãy nói thật rõ nhé!";
-            } else {
-                showToast("Đang lắng nghe bé đọc Shadowing...");
-            }
-
+            micBtn.classList.add('animate-ping', 'bg-amber-500');
+            statusText.textContent = "Đang lắng nghe bé nói...";
             recognition.start();
 
             recognition.onresult = async (event) => {
                 const spokenText = event.results[0][0].transcript;
-                if (contextMode === 'reflex') {
-                    document.getElementById('transcript-box-reflex').classList.remove('hidden');
-                    document.getElementById('transcript-text-reflex').textContent = `"${spokenText}"`;
-                    await evaluateStudentSpeech(currentLesson.reflex.question, spokenText);
-                } else if (contextMode === 'shadowing') {
-                    showToast(`Bé đọc: "${spokenText}" - Rất tốt!`);
-                    addStars(1);
-                }
+                document.getElementById('transcript-box-reflex').classList.remove('hidden');
+                document.getElementById('transcript-text-reflex').textContent = `"${spokenText}"`;
+                await evaluateStudentSpeech(currentLesson.prompts[currentPromptIdx].question, spokenText);
             };
-
-            recognition.onerror = () => {
-                showToast("Chưa nghe rõ giọng bé, bé bấm Micro thử lại nhé!");
-            };
-
+            recognition.onerror = () => showToast("Chưa nghe rõ giọng bé, bấm Micro thử lại nhé!");
             recognition.onend = () => {
-                if (contextMode === 'reflex') {
-                    micBtn.classList.remove('animate-ping', 'bg-amber-500');
-                    statusText.textContent = "Nhấn vào nút đỏ để nói lại";
-                }
+                micBtn.classList.remove('animate-ping', 'bg-amber-500');
+                statusText.textContent = "Nhấn vào nút đỏ để nói lại";
             };
-        }
-
-        function practiceShadowingSentence(idx) {
-            const target = currentLesson.shadowing[idx].en;
-            startSpeechRecognition('shadowing', target);
         }
 
         async function evaluateStudentSpeech(question, answer) {
             const feedbackBox = document.getElementById('ai-feedback-reflex');
-            feedbackBox.textContent = "Thầy giáo AI đang chấm điểm và khen ngợi bé...";
-
-            const prompt = `You are a warm, encouraging English teacher for a 7-year-old Vietnamese Grade 2 student (Cambridge Stage 3, Level ${currentLevel}).
-            Question asked: "${question}"
-            Student's spoken answer: "${answer}"
-            Give a short, super encouraging praise in Vietnamese (2 sentences max), gently correct any big grammar mistake if needed, and suggest a better phrase.`;
-
+            feedbackBox.textContent = "Thầy giáo AI đang khen ngợi bé...";
+            const prompt = `You are a warm English teacher for a 7-year-old Vietnamese Grade 2 student (Level ${currentLevel}). Question: "${question}". Student answered: "${answer}". Praise in Vietnamese (max 2 short sentences) and gently suggest a better phrase if needed.`;
             try {
                 const apiKey = "";
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
@@ -854,160 +882,14 @@
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const result = await response.json();
-                const feedback = result.candidates?.[0]?.content?.parts?.[0]?.text || "Giỏi quá! Bé phản xạ rất tự nhiên và tự tin!";
-                feedbackBox.textContent = feedback;
+                feedbackBox.textContent = result.candidates?.[0]?.content?.parts?.[0]?.text || "Giỏi quá! Bé trả lời rất tự tin và rõ ràng! 🌟";
                 addStars(2);
             } catch (e) {
-                feedbackBox.textContent = "Tuyệt vời! Bé đã trả lời rất tự tin và rõ ràng! 🌟";
+                feedbackBox.textContent = "Tuyệt vời! Bé phản xạ rất nhanh và tự tin! 🌟";
                 addStars(2);
             }
         }
 
-        // --- DUBBING (AUDIO RECORDING & SCENE PLAYBACK) ---
-        let dubRecorder = null;
-        let dubChunks = [];
-        let dubAudioUrl = null;
-        let isDubRecording = false;
-
-        async function toggleDubbingRecord() {
-            const btn = document.getElementById('btn-record-dub');
-            if (!isDubRecording) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    dubRecorder = new MediaRecorder(stream);
-                    dubChunks = [];
-
-                    dubRecorder.ondataavailable = e => {
-                        if (e.data.size > 0) dubChunks.push(e.data);
-                    };
-
-                    dubRecorder.onstop = () => {
-                        const blob = new Blob(dubChunks, { type: 'audio/webm' });
-                        dubAudioUrl = URL.createObjectURL(blob);
-                        document.getElementById('dubbing-result').classList.remove('hidden');
-                        addStars(2);
-                        stream.getTracks().forEach(track => track.stop());
-                    };
-
-                    dubRecorder.start();
-                    isDubRecording = true;
-                    btn.innerHTML = '<i class="fa-solid fa-stop"></i> Dừng thu âm';
-                    btn.classList.add('animate-pulse', 'bg-slate-800');
-                    showToast("Đang thu âm giọng lồng tiếng của bé...");
-                } catch (err) {
-                    showToast("Không thể truy cập Micro. Bé hãy cấp quyền Micro nhé!");
-                }
-            } else {
-                dubRecorder.stop();
-                isDubRecording = false;
-                btn.innerHTML = '<i class="fa-solid fa-microphone"></i> Thu âm lại';
-                btn.classList.remove('animate-pulse', 'bg-slate-800');
-            }
-        }
-
-        async function playFullDubbing() {
-            if (!dubAudioUrl) return;
-            showToast("Đang phát cảnh phim lồng tiếng...");
-            const ttsEl = await speakText(currentLesson.dubbing.lineA, 'Puck');
-            if (ttsEl) {
-                ttsEl.onended = () => {
-                    const studentAudio = document.getElementById('dub-audio');
-                    studentAudio.src = dubAudioUrl;
-                    studentAudio.play();
-                };
-            } else {
-                setTimeout(() => {
-                    const studentAudio = document.getElementById('dub-audio');
-                    studentAudio.src = dubAudioUrl;
-                    studentAudio.play();
-                }, 2500);
-            }
-        }
-
-        // --- VIDEO RECORDING (MINI VLOGGER) ---
-        let camStream = null;
-        let videoRecorder = null;
-        let videoChunks = [];
-        let recTimerInterval = null;
-        let recSeconds = 0;
-
-        async function startCamera() {
-            try {
-                camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
-                const preview = document.getElementById('camera-preview');
-                const recorded = document.getElementById('recorded-video');
-                const placeholder = document.getElementById('camera-placeholder');
-
-                preview.srcObject = camStream;
-                preview.classList.remove('hidden');
-                recorded.classList.add('hidden');
-                placeholder.classList.add('hidden');
-
-                document.getElementById('btn-start-rec').disabled = false;
-                showToast("Camera đã sẵn sàng! Bé hãy mỉm cười nhé!");
-            } catch (err) {
-                showToast("Không mở được Camera. Hãy kiểm tra quyền truy cập Camera!");
-            }
-        }
-
-        function startVideoRecording() {
-            if (!camStream) return;
-            videoChunks = [];
-            videoRecorder = new MediaRecorder(camStream);
-
-            videoRecorder.ondataavailable = e => {
-                if (e.data.size > 0) videoChunks.push(e.data);
-            };
-
-            videoRecorder.onstop = () => {
-                const blob = new Blob(videoChunks, { type: 'video/webm' });
-                const videoUrl = URL.createObjectURL(blob);
-
-                const preview = document.getElementById('camera-preview');
-                const recorded = document.getElementById('recorded-video');
-                preview.classList.add('hidden');
-                recorded.src = videoUrl;
-                recorded.classList.remove('hidden');
-
-                const dlBtn = document.getElementById('btn-download-video');
-                dlBtn.href = videoUrl;
-                const safeTopicSlug = customTopicName ? customTopicName.replace(/[^a-zA-Z0-9]/g, '_') : TOPICS[currentTopicIndex].id;
-                dlBtn.download = `Cambridge_Speaking_${safeTopicSlug}.webm`;
-                dlBtn.classList.remove('hidden');
-
-                addStars(3);
-            };
-
-            videoRecorder.start();
-            document.getElementById('btn-start-rec').disabled = true;
-            document.getElementById('btn-stop-rec').disabled = false;
-            document.getElementById('rec-badge').classList.remove('hidden');
-
-            recSeconds = 0;
-            updateRecTimer();
-            recTimerInterval = setInterval(() => {
-                recSeconds++;
-                updateRecTimer();
-            }, 1000);
-        }
-
-        function stopVideoRecording() {
-            if (videoRecorder && videoRecorder.state !== 'inactive') {
-                videoRecorder.stop();
-            }
-            clearInterval(recTimerInterval);
-            document.getElementById('btn-start-rec').disabled = false;
-            document.getElementById('btn-stop-rec').disabled = true;
-            document.getElementById('rec-badge').classList.add('hidden');
-        }
-
-        function updateRecTimer() {
-            const mins = String(Math.floor(recSeconds / 60)).padStart(2, '0');
-            const secs = String(recSeconds % 60).padStart(2, '0');
-            document.getElementById('rec-timer').textContent = `${mins}:${secs}`;
-        }
-
-        // --- EXPONENTIAL BACKOFF FETCH HELPER ---
         async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
             for (let i = 0; i < retries; i++) {
                 try {
